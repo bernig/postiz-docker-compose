@@ -6,11 +6,18 @@
 raccourcissement des URLs par X (`t.co` compte toute URL pour 23 caractères),
 ce qui faisait passer des posts valides pour "trop longs".
 
-**Statut** : 4 bugs distincts identifiés et corrigés dans le même sous-système,
-sur la branche `fix/x-character-count` du fork
-[bernig/postiz-app](https://github.com/bernig/postiz-app), basée sur `main`
-upstream (`gitroomhq/postiz-app`). PR upstream pas encore ouverte (en attente
-de validation utilisateur).
+**Statut (2026-09-27, Postiz v2.24.0)** : 5 bugs identifiés à l'origine sur la
+branche `fix/x-character-count` du fork
+[bernig/postiz-app](https://github.com/bernig/postiz-app) (base v2.23.0+38,
+conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
+(candidature de contributeur et CLA requis) ; nouvelle proposition reportée.
+
+- Bugs 1, 2 et 5 : **corrigés en amont** dans v2.24.0 par
+  [bd781c1](https://github.com/gitroomhq/postiz-app/commit/bd781c1cd87f6bb3e1401d0fce4fd2afeec61e9e)
+  (PR #1946, annoncé comme un correctif Threads : il introduit
+  `countLength()`, utilisé par le compteur, le mode global et `/posts/valid`).
+- Bugs 3 et 4 (`textSlicer`, aperçu) : **toujours présents** en v2.24.0,
+  reportés sur la branche `fix/x-preview-slicer` (tag v2.24.0 + 2 commits).
 
 | # | Fichier | Bug | Commit |
 |---|---|---|---|
@@ -20,14 +27,15 @@ de validation utilisateur).
 | 4 | même fichier | Off-by-one : pour un post réellement trop long, `validRangeEnd` (index **inclusif** du dernier caractère valide) était utilisé directement comme fin de découpe **exclusive**, surlignant 1 caractère de trop (2 caractères au lieu d'1 pour un dépassement d'1 caractère). | `c892603b` |
 | 5 | `apps/frontend/.../launches/information.component.tsx` | En mode d'édition globale (multi-plateformes), le compteur agrégé comparait la longueur brute du texte à la limite de **chaque** plateforme sélectionnée, y compris X — sélectionner X faisait donc passer le post en rouge même s'il était valide une fois pondéré, jusqu'à "personnaliser" l'onglet X (qui l'exclut alors de la vérification agrégée). | `72193e0f` |
 
-**Déploiement local pendant les tests** : image construite localement avec
-`docker buildx build -f Dockerfile.dev -t postiz-app:x-char-count-fix --build-arg NEXT_PUBLIC_VERSION=v1.47.0-x-char-count-fix .`
-depuis le checkout `/var/www/postiz-app` (clone séparé de `postiz-app`, ce
-repo-ci `postiz-docker-compose` ne contient que la config Docker Compose).
-`docker-compose.yaml` pointe actuellement sur `postiz-app:x-char-count-fix`
-au lieu de `ghcr.io/gitroomhq/postiz-app:latest` — à revenir à l'image
-officielle une fois la PR upstream mergée (ou à reconstruire à chaque mise à
-jour tant qu'elle ne l'est pas).
+**Construction de l'image** : depuis le checkout `/var/www/biblionef/postiz-app`
+(ce dépôt `postiz-docker-compose` ne contient que la config Docker Compose),
+branche `fix/x-preview-slicer` :
+`docker buildx build -f Dockerfile.dev -t postiz-app:v2.24.0-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.24.0-x-fix --load .`
+`docker-compose.yaml` pointe sur cette image au lieu de l'image officielle. À
+chaque version amont : nouvelle branche depuis le tag, cherry-pick des 2 commits
+`textSlicer`, et vérifier si l'amont les a corrigés entre-temps (auquel cas on
+revient à `ghcr.io/gitroomhq/postiz-app`). L'ancienne image
+`postiz-app:x-char-count-fix` sert de retour arrière.
 
 **Validation** : `tsc --noEmit` propre sur `apps/frontend` et `apps/backend`
 à chaque étape ; comportement vérifié manuellement dans l'UI et via
