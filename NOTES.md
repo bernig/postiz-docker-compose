@@ -18,6 +18,9 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
   `countLength()`, utilisé par le compteur, le mode global et `/posts/valid`).
 - Bugs 3 et 4 (`textSlicer`, aperçu) : **toujours présents** en v2.24.0,
   reportés sur la branche `fix/x-preview-slicer` (tag v2.24.0 + 2 commits).
+  Toujours présents en v2.26.0 (vérifié le 24/11/2026 : seul le comptage
+  Threads a changé dans `count.length.ts`), reportés sur
+  `fix/x-preview-slicer-v2.26.0`.
 
 | # | Fichier | Bug | Commit |
 |---|---|---|---|
@@ -29,13 +32,15 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
 
 **Construction de l'image** : depuis le checkout `/var/www/biblionef/postiz-app`
 (ce dépôt `postiz-docker-compose` ne contient que la config Docker Compose),
-branche `fix/x-preview-slicer` :
-`docker buildx build -f Dockerfile.dev -t postiz-app:v2.24.0-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.24.0-x-fix --load .`
+branche `fix/x-preview-slicer-v2.26.0` (tag v2.26.0 + les 2 commits, depuis le
+24/11/2026 ; `fix/x-preview-slicer` = v2.24.0, conservée) :
+`docker buildx build -f Dockerfile.dev -t postiz-app:v2.26.0-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.26.0-x-fix --load .`
 `docker-compose.yaml` pointe sur cette image au lieu de l'image officielle. À
 chaque version amont : nouvelle branche depuis le tag, cherry-pick des 2 commits
 `textSlicer`, et vérifier si l'amont les a corrigés entre-temps (auquel cas on
-revient à `ghcr.io/gitroomhq/postiz-app`). L'ancienne image
-`postiz-app:x-char-count-fix` sert de retour arrière.
+revient à `ghcr.io/gitroomhq/postiz-app`). L'image précédente
+(`postiz-app:v2.24.0-x-fix`) sert de retour arrière, avec le dump de la base
+pris par `update-stack.sh` (les migrations Prisma ne se défont pas).
 
 **Validation** : `tsc --noEmit` propre sur `apps/frontend` et `apps/backend`
 à chaque étape ; comportement vérifié manuellement dans l'UI et via

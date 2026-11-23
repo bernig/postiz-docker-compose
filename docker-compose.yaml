@@ -6,9 +6,9 @@ name: postiz
 
 services:
   postiz:
-    image: postiz-app:v2.24.0-x-fix
-    # Image maison : Postiz v2.24.0 + correctif de l'aperçu X (textSlicer),
-    # branche fix/x-preview-slicer du fork. Le comptage t.co lui-même est
+    image: postiz-app:v2.26.0-x-fix
+    # Image maison : Postiz v2.26.0 + correctif de l'aperçu X (textSlicer),
+    # branche fix/x-preview-slicer-v2.26.0 du fork. Le comptage t.co lui-même est
     # corrigé en amont depuis v2.24.0. Voir NOTES.md §1.
     container_name: postiz
     restart: always
