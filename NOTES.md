@@ -23,7 +23,9 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
   `fix/x-preview-slicer-v2.26.0`. Idem en v2.26.1 (01/12/2026, correctifs de
   sécurité amont, `count.length.ts` inchangé) : `fix/x-preview-slicer-v2.26.1`.
   Idem en v2.26.2 (07/12/2026, audit de sécurité amont, `count.length.ts`
-  inchangé) : `fix/x-preview-slicer-v2.26.2`.
+  inchangé) : `fix/x-preview-slicer-v2.26.2`. Idem en v2.26.4 (11/12/2026,
+  correctifs de sécurité amont : OAuth, facturation, commentaires,
+  `count.length.ts` inchangé) : `fix/x-preview-slicer-v2.26.4`.
 
 | # | Fichier | Bug | Commit |
 |---|---|---|---|
@@ -35,14 +37,14 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
 
 **Construction de l'image** : depuis le checkout `/var/www/biblionef/postiz-app`
 (ce dépôt `postiz-docker-compose` ne contient que la config Docker Compose),
-branche `fix/x-preview-slicer-v2.26.2` (tag v2.26.2 + les 2 commits, depuis le
-07/12/2026 ; branches des versions précédentes conservées) :
-`docker buildx build -f Dockerfile.dev -t postiz-app:v2.26.2-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.26.2-x-fix --load .`
+branche `fix/x-preview-slicer-v2.26.4` (tag v2.26.4 + les 2 commits, depuis le
+11/12/2026 ; branches des versions précédentes conservées) :
+`docker buildx build -f Dockerfile.dev -t postiz-app:v2.26.4-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.26.4-x-fix --load .`
 `docker-compose.yaml` pointe sur cette image au lieu de l'image officielle. À
 chaque version amont : nouvelle branche depuis le tag, cherry-pick des 2 commits
 `textSlicer`, et vérifier si l'amont les a corrigés entre-temps (auquel cas on
 revient à `ghcr.io/gitroomhq/postiz-app`). L'image précédente
-(`postiz-app:v2.26.1-x-fix`) sert de retour arrière, avec le dump de la base
+(`postiz-app:v2.26.2-x-fix`) sert de retour arrière, avec le dump de la base
 pris par `update-stack.sh` (les migrations Prisma ne se défont pas).
 
 **Validation** : `tsc --noEmit` propre sur `apps/frontend` et `apps/backend`
