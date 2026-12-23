@@ -33,6 +33,9 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
   Telegram et TikTok, nouvelle colonne `Organization.autoLinkPreview` à `false`
   par défaut, `count.length.ts` et `x.provider.ts` inchangés) :
   `fix/x-preview-slicer-v2.30.1`.
+  Idem en v2.31.0 (23/12/2026, correctif de sécurité amont : connexion par
+  portefeuille et OAuth, taille des requêtes de l'assistant IA ; aucune migration,
+  `count.length.ts` et `x.provider.ts` inchangés) : `fix/x-preview-slicer-v2.31.0`.
 
 | # | Fichier | Bug | Commit |
 |---|---|---|---|
@@ -44,14 +47,14 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
 
 **Construction de l'image** : depuis le checkout `/var/www/biblionef/postiz-app`
 (ce dépôt `postiz-docker-compose` ne contient que la config Docker Compose),
-branche `fix/x-preview-slicer-v2.30.1` (tag v2.30.1 + les 2 commits, depuis le
+branche `fix/x-preview-slicer-v2.31.0` (tag v2.31.0 + les 2 commits, depuis le
 23/12/2026 ; branches des versions précédentes conservées) :
-`docker buildx build -f Dockerfile.dev -t postiz-app:v2.30.1-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.30.1-x-fix --load .`
+`docker buildx build -f Dockerfile.dev -t postiz-app:v2.31.0-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.31.0-x-fix --load .`
 `docker-compose.yaml` pointe sur cette image au lieu de l'image officielle. À
 chaque version amont : nouvelle branche depuis le tag, cherry-pick des 2 commits
 `textSlicer`, et vérifier si l'amont les a corrigés entre-temps (auquel cas on
 revient à `ghcr.io/gitroomhq/postiz-app`). L'image précédente
-(`postiz-app:v2.30.0-x-fix`) sert de retour arrière, avec le dump de la base
+(`postiz-app:v2.30.1-x-fix`) sert de retour arrière, avec le dump de la base
 pris par `update-stack.sh` (les migrations Prisma ne se défont pas).
 
 **Validation** : `tsc --noEmit` propre sur `apps/frontend` et `apps/backend`
