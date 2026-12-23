@@ -29,6 +29,10 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
   (22/12/2026, v2.27 à v2.30 : contrôles de propriété et de requêtes, Node
   22.24.0, nouvelle colonne facultative `Post.note`, `count.length.ts` inchangé,
   `x.provider.ts` modifié sans toucher au découpage) : `fix/x-preview-slicer-v2.30.0`.
+  Idem en v2.30.1 (23/12/2026, cartes d'aperçu de lien, corrections LinkedIn, Reddit,
+  Telegram et TikTok, nouvelle colonne `Organization.autoLinkPreview` à `false`
+  par défaut, `count.length.ts` et `x.provider.ts` inchangés) :
+  `fix/x-preview-slicer-v2.30.1`.
 
 | # | Fichier | Bug | Commit |
 |---|---|---|---|
@@ -40,14 +44,14 @@ conservée comme archive). Notre PR amont #1871 a été fermée automatiquement
 
 **Construction de l'image** : depuis le checkout `/var/www/biblionef/postiz-app`
 (ce dépôt `postiz-docker-compose` ne contient que la config Docker Compose),
-branche `fix/x-preview-slicer-v2.30.0` (tag v2.30.0 + les 2 commits, depuis le
-22/12/2026 ; branches des versions précédentes conservées) :
-`docker buildx build -f Dockerfile.dev -t postiz-app:v2.30.0-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.30.0-x-fix --load .`
+branche `fix/x-preview-slicer-v2.30.1` (tag v2.30.1 + les 2 commits, depuis le
+23/12/2026 ; branches des versions précédentes conservées) :
+`docker buildx build -f Dockerfile.dev -t postiz-app:v2.30.1-x-fix --build-arg NEXT_PUBLIC_VERSION=v2.30.1-x-fix --load .`
 `docker-compose.yaml` pointe sur cette image au lieu de l'image officielle. À
 chaque version amont : nouvelle branche depuis le tag, cherry-pick des 2 commits
 `textSlicer`, et vérifier si l'amont les a corrigés entre-temps (auquel cas on
 revient à `ghcr.io/gitroomhq/postiz-app`). L'image précédente
-(`postiz-app:v2.26.4-x-fix`) sert de retour arrière, avec le dump de la base
+(`postiz-app:v2.30.0-x-fix`) sert de retour arrière, avec le dump de la base
 pris par `update-stack.sh` (les migrations Prisma ne se défont pas).
 
 **Validation** : `tsc --noEmit` propre sur `apps/frontend` et `apps/backend`
